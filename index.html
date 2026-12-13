@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YUINOVA | つなぐことで、未来はひらかれる。</title>
+<meta name="description" content="YUINOVA（ユイノバ）は福岡県行橋市の事業者です。副業支援サポート、AI導入支援サポート、Webサイト制作を通じて、人と人、人と仕事、地方と都市を結びます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1F5C;--blue:#2d8eff;--deep:#173081;--pale:#f0f6ff;--line:#dbe7f5;--text:#1f2a3d;--muted:#4a6080}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--text);line-height:1.8;background:#fff}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.12em;color:var(--navy);font-size:20px}
+.logo img{height:34px}
+.nav nav{display:flex;gap:22px;font-size:14px;font-weight:500}
+.nav nav a:hover{color:var(--blue)}
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;padding:12px 28px;border-radius:999px}
+.btn:hover{background:var(--deep)}
+.btn-ghost{background:#fff;color:var(--deep);border:2px solid var(--blue)}
+.hero{background:linear-gradient(180deg,var(--pale),#fff);padding:72px 0 64px;text-align:center}
+.hero img.key{width:100%;max-width:880px;border-radius:20px;box-shadow:0 18px 44px rgba(13,31,92,.16)}
+.hero h1{font-size:clamp(30px,5.4vw,50px);line-height:1.35;color:var(--navy);margin:40px 0 14px;font-weight:800}
+.hero p.lead{font-size:clamp(15px,2.4vw,19px);color:var(--muted);font-weight:500}
+.hero .cta{margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+section{padding:72px 0}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head .en{letter-spacing:.32em;font-size:12px;font-weight:700;color:var(--blue)}
+.sec-head h2{font-size:clamp(24px,4vw,34px);color:var(--navy);margin-top:8px;font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.card{border:1px solid var(--line);border-radius:18px;padding:30px 26px;background:#fff;box-shadow:0 6px 20px rgba(13,31,92,.05)}
+.card h3{color:var(--deep);font-size:20px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px}
+.card .price{margin-top:16px;font-weight:800;color:var(--navy);font-size:17px}
+.card ul{margin:14px 0 0 18px;color:var(--muted);font-size:14px}
+.alt{background:var(--pale)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;max-width:820px;margin:0 auto}
+.plan{background:#fff;border:2px solid var(--line);border-radius:20px;padding:34px 30px}
+.plan.hot{border-color:var(--blue)}
+.plan h3{color:var(--navy);font-size:19px}
+.plan .amount{font-size:34px;font-weight:800;color:var(--navy);margin:10px 0 4px}
+.plan .amount small{font-size:15px;color:var(--muted);font-weight:500}
+.plan ul{margin:16px 0 0 18px;color:var(--muted);font-size:14.5px}
+.note{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}
+.msg{max-width:760px;margin:0 auto}
+.msg h3{color:var(--navy);font-size:22px;margin-bottom:16px}
+.msg p{color:var(--muted);margin-bottom:16px}
+table.info{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-size:15px}
+table.info th,table.info td{border-bottom:1px solid var(--line);padding:16px 12px;text-align:left;vertical-align:top}
+table.info th{width:180px;color:var(--navy);font-weight:700;background:var(--pale)}
+.contact{text-align:center}
+.contact .tel{font-size:clamp(26px,5vw,38px);font-weight:800;color:var(--navy)}
+footer{background:var(--navy);color:#cfe0f5;padding:40px 0;text-align:center;font-size:13.5px}
+footer .flogo{color:#fff;font-weight:800;letter-spacing:.14em;font-size:18px;margin-bottom:8px}
+@media(max-width:640px){.nav nav{display:none}table.info th{width:120px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><img src="assets/yuinova_logo.svg" alt="YUINOVA ロゴマーク">YUINOVA</a>
+    <nav>
+      <a href="#business">事業内容</a>
+      <a href="#web">Web制作</a>
+      <a href="#message">代表メッセージ</a>
+      <a href="#about">事業者情報</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+<div class="hero">
+  <div class="wrap">
+    <img class="key" src="assets/hero.png" alt="地方の自然と都市、人がつながるYUINOVAのキービジュアル">
+    <h1>つなぐことで、<br>未来はひらかれる。</h1>
+    <p class="lead">才能より、経験。センスより、挑戦。</p>
+    <div class="cta">
+      <a class="btn" href="#contact">無料相談はこちら</a>
+      <a class="btn btn-ghost" href="#business">事業内容を見る</a>
+    </div>
+  </div>
+</div>
+<section id="business">
+  <div class="wrap">
+    <div class="sec-head"><div class="en">BUSINESS</div><h2>隣に立って、一緒に考える3つのサポート</h2></div>
+    <div class="cards">
+      <div class="card">
+        <h3>副業支援サポート</h3>
+        <p>在宅で働きたい方の一歩を、隣に立って一緒に支えます。メンタルブロック解除からスキル向上まで伴走支援します。</p>
+        <p class="price">相談・初期費用 無料</p>
+        <ul>
+          <li>成果報酬：支援を通じて得た収入の30%</li>
+          <li>報酬の上限：30万円（これを超える分は発生しません）</li>
+          <li>卒業後サポート：契約終了後1年間無料</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>AI導入支援サポート</h3>
+        <p>業種を問わず、AIを使いこなせる状態をつくる顧問サービス。中小企業経営者向けに、月2回の定例MTGを軸に支援します。</p>
+        <p class="price">入口はAI活用診断（初回5万円）</p>
+      </div>
+      <div class="card">
+        <h3>Webサイト制作</h3>
+        <p>店舗・事業者向けのホームページ制作。在庫やメニューがネットで見える形にして、来店・問い合わせにつなげます。</p>
+        <p class="price">5万円〜（詳細は下記）</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="web" class="alt">
+  <div class="wrap">
+    <div class="sec-head"><div class="en">WEB PRODUCTION</div><h2>Webサイト制作の料金目安</h2></div>
+    <div class="plans">
+      <div class="plan">
+        <h3>ライトプラン</h3>
+        <div class="amount">50,000円<small>〜</small></div>
+        <ul>
+          <li>1ページ構成の店舗・事業紹介ページ</li>
+          <li>スマホ対応デザイン</li>
+          <li>写真・商品情報の掲載</li>
+          <li>問い合わせ導線（電話・地図）</li>
+          <li>納期目安：2週間</li>
+        </ul>
+      </div>
+      <div class="plan hot">
+        <h3>スタンダードプラン</h3>
+        <div class="amount">100,000円<small>〜</small></div>
+        <ul>
+          <li>複数ページ構成（トップ＋下層ページ）</li>
+          <li>スマホ対応デザイン</li>
+          <li>在庫・メニュー一覧の掲載、更新の仕組み</li>
+          <li>問い合わせフォーム設置</li>
+          <li>納期目安：3〜4週間</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">お支払いは着手金として半額を先に、残額は納品後にお願いしています。内容により金額は変動しますので、まずは無料でご相談ください。</p>
+  </div>
+</section>
+<section id="message">
+  <div class="wrap">
+    <div class="sec-head"><div class="en">MESSAGE</div><h2>代表 青木雅人</h2></div>
+    <div class="msg">
+      <h3>現場経験を、仕組みづくりへ。</h3>
+      <p>保育士、調理師、整体師としての現場経験を経て、ITディレクター・エンジニアとして開発の世界へ。現在は介護職として現場に立ちながら、福祉・介護分野のAI活用や、在宅・副業支援サポートの仕組みづくりに取り組んでいます。</p>
+      <p>福祉・調理・整体・IT。一見つながりのなさそうな経験を重ねてきましたが、どの現場でも見えてきたのは「環境が人を変える」ということでした。変わらないのは、その人のせいではない。だからこそ、誰かが一歩を踏み出せる環境を作ることに、価値があると考えています。</p>
+      <p>「YUINOVA」は、「結（ゆい）」と「NOVA（新星）」を組み合わせた言葉です。人と人、人と仕事、地方と都市。様々な「結び」から新しい挑戦が生まれる場所を目指しています。</p>
+    </div>
+  </div>
+</section>
+<section id="about" class="alt">
+  <div class="wrap">
+    <div class="sec-head"><div class="en">ABOUT</div><h2>事業者情報</h2></div>
+    <table class="info">
+      <tr><th>屋号</th><td>YUINOVA（ユイノバ）</td></tr>
+      <tr><th>代表</th><td>青木雅人</td></tr>
+      <tr><th>所在地</th><td>福岡県行橋市</td></tr>
+      <tr><th>事業内容</th><td>副業支援サポート／AI導入支援サポート／Webサイト制作</td></tr>
+      <tr><th>電話番号</th><td><a href="tel:09083657012">090-8365-7012</a></td></tr>
+    </table>
+  </div>
+</section>
+<section id="contact">
+  <div class="wrap contact">
+    <div class="sec-head"><div class="en">CONTACT</div><h2>お問い合わせ</h2></div>
+    <p style="color:var(--muted)">話してみるだけでも大丈夫です。今の状況を一緒に整理しましょう。</p>
+    <p class="tel"><a href="tel:09083657012">090-8365-7012</a></p>
+    <p style="margin-top:22px"><a class="btn" href="tel:09083657012">電話で無料相談</a></p>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="flogo">YUINOVA</div>
+    <p>YUINOVA / 福岡県行橋市</p>
+    <p>© 2026 YUINOVA</p>
+  </div>
+</footer>
+</body>
+</html>
