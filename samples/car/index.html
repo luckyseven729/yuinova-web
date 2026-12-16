@@ -6,119 +6,120 @@
 <title>VESSARD ONDINE | 静けさを、走らせる。（制作サンプル）</title>
 <meta name="description" content="YUINOVA制作サンプル。スクロールで車が回る、架空の高級電動クーペのモデルサイトです。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#101826;--muted:#5b6a7d;--blue:#0b2a5b;--line:#d9dee6;--bg:#eef0f3}
+:root{--ink:#101826;--muted:#5b6a7d;--blue:#0b2a5b;--gold:#a98c5a}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.9;overflow-x:hidden}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:#e7e5e3;line-height:1.9;overflow-x:hidden}
 .samplebar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(16,24,38,.92);color:#fff;text-align:center;font-size:12px;letter-spacing:.14em;padding:8px 12px}
 .samplebar a{color:#bcd6ff}
-.stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 68%,#fff 0%,#e8ebef 55%,#dfe3e9 100%)}
-.ring{position:absolute;width:min(88vw,760px);aspect-ratio:1;border:1px solid rgba(11,42,91,.14);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-54%)}
-.ring::after{content:"";position:absolute;inset:9%;border:1px dashed rgba(11,42,91,.12);border-radius:50%}
-.brand{position:absolute;top:64px;text-align:center;z-index:3}
-.brand .name{font-family:"Cormorant Garamond",serif;font-size:clamp(30px,6vw,58px);letter-spacing:.34em;text-indent:.34em;color:var(--blue);font-weight:600}
-.brand .sub{font-family:"Noto Serif JP",serif;font-size:clamp(14px,2.6vw,19px);letter-spacing:.42em;text-indent:.42em;color:var(--muted);margin-top:6px}
-.carwrap{position:relative;z-index:2;width:min(94vw,1080px);perspective:1400px;margin-top:70px}
-.car{width:100%;display:block;mix-blend-mode:multiply;transform-origin:50% 62%;will-change:transform;filter:drop-shadow(0 34px 34px rgba(11,42,91,.20))}
-.floor{height:2px;background:linear-gradient(90deg,transparent,rgba(11,42,91,.35),transparent);margin:-4.5% 6% 0}
-.scrollhint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);text-align:center;color:var(--muted);font-size:11px;letter-spacing:.34em;text-indent:.34em;z-index:3}
-.scrollhint::after{content:"";display:block;width:1px;height:44px;background:linear-gradient(var(--blue),transparent);margin:10px auto 0;animation:drip 2.2s ease-in-out infinite}
-@keyframes drip{0%{transform:scaleY(.2);transform-origin:top;opacity:.2}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:.15}}
-.progress{position:absolute;bottom:0;left:0;height:3px;background:var(--blue);width:0;z-index:4}
-main{position:relative;z-index:5}
-.panel{min-height:92svh;display:flex;align-items:center;padding:90px 22px}
-.card{max-width:520px;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:42px 40px;box-shadow:0 24px 60px rgba(16,24,38,.12);opacity:0;transform:translateY(46px);transition:opacity .9s ease,transform .9s ease}
-.card.show{opacity:1;transform:none}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(22,35,60,.16) 100%)}
+#stage{position:fixed;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 46%,#f2f0ee 0%,#e7e5e3 52%,#d8d5d2 100%);display:flex;align-items:center;justify-content:center}
+#poster{position:absolute;width:110%;max-width:none;top:50%;left:50%;transform:translate(-50%,-46%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%)}
+#loading{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);color:#5b6a7d;font-size:11px;letter-spacing:.4em;text-indent:.4em}
+#carCanvas{position:relative;width:100%;height:100%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 84%,transparent 100%)}
+.brand{position:fixed;top:52px;left:0;right:0;text-align:center;z-index:3;pointer-events:none}
+.brand .name{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,5.4vw,50px);letter-spacing:.34em;text-indent:.34em;color:#16233c;font-weight:500}
+.brand .sub{font-family:"Noto Serif JP",serif;font-size:clamp(12px,2.4vw,16px);letter-spacing:.52em;text-indent:.52em;color:#7a7264;margin-top:14px}
+.brand::after{content:"";display:block;width:56px;height:1px;background:var(--gold);margin:20px auto 0}
+.hint{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;color:var(--muted);font-size:11px;letter-spacing:.34em;text-indent:.34em;text-align:center;transition:opacity .4s}
+.hint::after{content:"";display:block;width:1px;height:40px;background:linear-gradient(var(--blue),transparent);margin:8px auto 0}
+main{position:relative;z-index:2}
+.spacer{height:120svh}
+.panel{min-height:160svh;display:flex;align-items:center;padding:40px 22px}
 .panel.right{justify-content:flex-end}
-.card .no{font-family:"Cormorant Garamond",serif;color:var(--blue);letter-spacing:.3em;font-size:14px}
-.card h2{font-family:"Noto Serif JP",serif;font-size:clamp(26px,4.6vw,38px);font-weight:600;margin:10px 0 14px;color:var(--ink)}
+.card{max-width:460px;background:rgba(250,248,244,.82);backdrop-filter:blur(14px);border:1px solid rgba(169,140,90,.35);border-radius:4px;padding:44px 40px;box-shadow:0 30px 70px rgba(22,35,60,.16);opacity:0;transform:translateY(44px);transition:opacity .9s,transform .9s}
+.card.show{opacity:1;transform:none}
+.card .no{font-family:"Cormorant Garamond",serif;color:var(--gold);letter-spacing:.42em;font-size:13px}
+.card h2{font-family:"Noto Serif JP",serif;font-weight:500;font-size:clamp(24px,4.4vw,34px);letter-spacing:.08em;margin:12px 0 16px;color:#16233c}
 .card p{color:var(--muted);font-size:15.5px}
-.spec{background:#101826;color:#e8edf5;padding:110px 22px}
-.spec .inner{max-width:860px;margin:0 auto}
-.spec h2{font-family:"Noto Serif JP",serif;font-size:clamp(26px,4.6vw,38px);text-align:center;margin-bottom:14px}
-.spec .note{text-align:center;color:#93a3ba;font-size:13px;margin-bottom:44px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:17px 10px;border-bottom:1px solid rgba(255,255,255,.14);text-align:left}
-th{color:#bcd6ff;font-weight:500;width:42%}
-.cta{padding:120px 22px;text-align:center;background:linear-gradient(180deg,#eef0f3,#fff)}
-.cta h2{font-family:"Noto Serif JP",serif;font-size:clamp(28px,5vw,44px);color:var(--blue);margin-bottom:16px}
-.cta p{color:var(--muted)}
-.btn{display:inline-block;margin-top:34px;background:var(--blue);color:#fff;padding:16px 44px;border-radius:999px;letter-spacing:.18em;font-size:14px;text-decoration:none}
-.shop{margin-top:54px;color:var(--muted);font-size:14px}
-footer{background:#101826;color:#93a3ba;text-align:center;padding:44px 22px;font-size:13px;line-height:2}
-@media(max-width:640px){.card{padding:32px 26px}.brand{top:54px}}
+.specs{display:flex;gap:36px;margin-top:22px;flex-wrap:wrap}
+.specs b{font-family:"Cormorant Garamond",serif;font-size:46px;color:#16233c;font-weight:500;line-height:1}
+.specs small{display:block;color:var(--muted);font-size:11px;letter-spacing:.18em;margin-top:6px}
+.end{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 22px}
+.end .card{opacity:1;transform:none}
+.btn{display:inline-block;margin-top:30px;background:#16233c;color:#f2ead9;padding:16px 48px;border-radius:2px;letter-spacing:.3em;text-indent:.3em;font-size:13px;text-decoration:none}
+.foot{position:relative;z-index:2;background:#101826;color:#93a3ba;text-align:center;padding:40px 22px;font-size:13px;line-height:2}
 </style>
 </head>
 <body>
 <div class="samplebar">制作サンプル（架空の店舗・車種です）｜ <a href="https://www.yuinova.net">YUINOVA</a></div>
-
-<div class="stage" id="stage">
-  <div class="ring" id="ring"></div>
-  <div class="brand">
-    <div class="name">VESSARD ONDINE</div>
-    <div class="sub">静けさを、走らせる。</div>
-  </div>
-  <div class="carwrap"><img class="car" id="car" src="assets/car.jpg" alt="架空の高級電動クーペ VESSARD ONDINE"></div>
-  <div class="floor"></div>
-  <div class="scrollhint" id="hint">SCROLL</div>
-  <div class="progress" id="progress"></div>
-</div>
-
+<div id="stage"><img id="poster" src="assets/car.jpg" alt=""><canvas id="carCanvas"></canvas><div id="loading">LOADING</div></div>
+<div class="brand"><div class="name">VESSARD ONDINE</div><div class="sub">静けさを、走らせる。</div></div>
+<div class="hint" id="hint">SCROLL</div>
 <main>
-  <section class="panel"><div class="card reveal"><div class="no">01</div><h2>音のない加速</h2><p>踏み込んだ瞬間から、なめらかに滑り出す。<br>車内に届くのは、あなたが選んだ音楽だけ。</p></div></section>
+  <div class="spacer"></div>
+  <section class="panel"><div class="card reveal"><div class="no">01</div><h2>音のない加速</h2><p>踏み込んだ瞬間から、なめらかに滑り出す。<br>車内に届くのは、あなたが選んだ音楽だけ。</p>
+    <div class="specs"><div><b data-count="400">0</b><small>最高出力 kW</small></div><div><b data-count="620">0</b><small>航続距離 km</small></div></div></div></section>
   <section class="panel right"><div class="card reveal"><div class="no">02</div><h2>光をまとうボディ</h2><p>一本の線で描いたような、低く長いシルエット。<br>時間帯によって表情を変える、深いミッドナイトブルー。</p></div></section>
-  <section class="panel"><div class="card reveal"><div class="no">03</div><h2>手仕事の室内</h2><p>レザーのステッチひとつまで、職人が仕上げた空間。<br>座った瞬間に、移動が「時間」に変わります。</p></div></section>
-
-  <section class="spec">
-    <div class="inner">
-      <h2>スペック</h2>
-      <p class="note">※数値はすべて架空です</p>
-      <table>
-        <tr><th>全長／全幅／全高</th><td>4,980 / 1,920 / 1,410 mm</td></tr>
-        <tr><th>ホイールベース</th><td>2,950 mm</td></tr>
-        <tr><th>パワートレイン</th><td>電動モーター（デュアル）</td></tr>
-        <tr><th>最高出力</th><td>400 kW</td></tr>
-        <tr><th>航続距離（目安）</th><td>620 km</td></tr>
-        <tr><th>駆動方式</th><td>AWD</td></tr>
-        <tr><th>乗車定員</th><td>4名</td></tr>
-        <tr><th>車両本体価格</th><td>¥12,800,000〜（税込・例）</td></tr>
-      </table>
-    </div>
-  </section>
-
-  <section class="cta">
-    <h2>その静けさを、確かめに。</h2>
-    <p>試乗はご予約制です。ご希望の日時をお知らせください。<br>専任のスタッフが、ゆっくりとご案内いたします。</p>
+  <section class="panel"><div class="card reveal"><div class="no">03</div><h2>手仕事の室内</h2><p>レザーのステッチひとつまで、職人が仕上げた空間。<br>座った瞬間に、移動が「時間」に変わります。</p>
+    <div class="specs"><div><b data-count="4980">0</b><small>全長 mm</small></div><div><b data-count="4">0</b><small>乗車定員 名</small></div></div></div></section>
+  <section class="end"><div class="card">
+    <h2 style="font-family:'Noto Serif JP',serif;color:var(--blue)">その静けさを、確かめに。</h2>
+    <p style="color:var(--muted)">試乗はご予約制です。ご希望の日時をお知らせください。<br>専任のスタッフが、ゆっくりとご案内いたします。</p>
     <a class="btn" href="#" onclick="return false">試乗を予約する</a>
-    <p class="shop">Atelier Vessard（アトリエ・ヴェサール）<br>〒000-0000 ○○県○○市○○町1-2-3<br>営業時間 10:00〜19:00／水曜定休</p>
-  </section>
+    <p style="color:var(--muted);font-size:13px;margin-top:26px">Atelier Vessard（アトリエ・ヴェサール）<br>〒000-0000 ○○県○○市○○町1-2-3<br>営業時間 10:00〜19:00／水曜定休<br>車両本体価格 ¥12,800,000〜（税込・例）</p>
+  </div></section>
 </main>
-<footer>
-  このサイトはYUINOVAが制作したサンプルです。<br>
-  掲載している店舗・車種・仕様・価格はすべて架空のものです。<br>
-  © YUINOVA
-</footer>
+<footer class="foot">このサイトはYUINOVAが制作したサンプルです。掲載している店舗・車種・仕様・価格はすべて架空のものです。<br>© YUINOVA</footer>
 <script>
-const car=document.getElementById('car'),ring=document.getElementById('ring'),prog=document.getElementById('progress'),hint=document.getElementById('hint');
-let ticking=false;
-function update(){
-  const max=document.documentElement.scrollHeight-innerHeight;
-  const p=max>0?Math.min(1,scrollY/max):0;
-  const swing=Math.sin(p*Math.PI*2);
-  const rotY=swing*24;
-  const rot=swing*1.6;
-  const x=swing*26;
-  const scale=1+Math.sin(p*Math.PI)*0.045;
-  car.style.transform=`translateX(${x}px) rotateY(${rotY}deg) rotate(${rot}deg) scale(${scale})`;
-  ring.style.transform=`translate(-50%,-54%) rotate(${p*180}deg)`;
-  prog.style.width=(p*100)+'%';
-  hint.style.opacity=p>0.03?'0':'1';
-  ticking=false;
+const TOTAL=477,COLS=5,PER=50,FW=1080,FH=609,sheets=[];
+for(let i=1;i<=10;i++){const im=new Image();im.src='assets/sprites/s'+String(i).padStart(2,'0')+'.webp';sheets.push(im);}
+const cv=document.getElementById('carCanvas'),ctx=cv.getContext('2d');
+let current=0,target=0;
+function resize(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;draw(current);}
+function draw(p){
+  const pos=p*(TOTAL-1),idx=Math.floor(pos),frac=pos-idx;
+  const cw=cv.width,ch=cv.height;
+  const paint=(idx,alpha)=>{
+    const sheet=sheets[Math.floor(idx/PER)];
+    if(!sheet.complete||!sheet.naturalWidth)return;
+    const ir=FW/FH;
+    let w=cw*1.10,h=w/ir;if(h>ch*0.80){h=ch*0.80;w=h*ir;}
+    const sx=(idx%COLS)*FW,sy=Math.floor((idx%PER)/COLS)*FH;
+    ctx.globalAlpha=alpha;
+    ctx.drawImage(sheet,sx,sy,FW,FH,(cw-w)/2,(ch-h)/2+ch*0.04,w,h);
+    ctx.globalAlpha=1;
+  };
+  ctx.clearRect(0,0,cw,ch);
+  paint(idx,1);
+  if(frac>0.01&&idx+1<TOTAL)paint(idx+1,frac);
+  const im0=sheets[0];
+  if(im0.complete&&im0.naturalWidth){
+    const ir=FW/FH;
+    let w=cw*1.10,h=w/ir;if(h>ch*0.80){h=ch*0.80;w=h*ir;}
+    const y=(ch-h)/2+ch*0.04;
+    ctx.globalCompositeOperation='destination-in';
+    const g=ctx.createLinearGradient(0,y,0,y+h);
+    g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.22,'rgba(0,0,0,1)');
+    g.addColorStop(0.82,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,y,cw,h);
+    ctx.globalCompositeOperation='source-over';
+  }
 }
-addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});
-addEventListener('resize',update);update();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.35});
+sheets[0].onload=()=>{draw(0);document.getElementById('loading')?.remove();document.getElementById('poster')?.remove();};
+const hint=document.getElementById('hint');
+function onScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  target=max>0?Math.min(1,scrollY/max):0;
+  hint.style.opacity=target>0.02?'0':'1';
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+addEventListener('resize',resize);resize();
+(function animate(){
+  requestAnimationFrame(animate);
+  current+=(target-current)*0.07;
+  draw(current);
+})();
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;e.target.classList.add('show');
+  e.target.querySelectorAll('[data-count]').forEach(el=>{
+    const goal=+el.dataset.count,t0=performance.now();
+    (function step(t){const p=Math.min(1,(t-t0)/1400);
+      el.textContent=Math.round(goal*(1-Math.pow(1-p,3))).toLocaleString();
+      if(p<1)requestAnimationFrame(step);})(t0);
+  });
+}),{threshold:.35});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
