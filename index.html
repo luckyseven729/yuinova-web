@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YUINOVA（ユイノバ）｜ホームページ制作・SNS集客・AI活用サポート</title>
 <meta name="description" content="福岡県行橋市のYUINOVA（ユイノバ）は、店舗・中小事業者向けにホームページ制作、SNS集客支援、AI活用サポート、業務自動化支援を行っています。お店とお客さんを、ネットで結びます。">
+<link rel="canonical" href="https://www.yuinova.net/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YUINOVA（ユイノバ）">
+<meta property="og:title" content="YUINOVA（ユイノバ）｜ホームページ制作・SNS集客・AI活用サポート">
+<meta property="og:description" content="店舗・事業者向けに、ホームページ制作からSNS集客、AI活用、業務の自動化まで。お店とお客さんを、ネットで結びます。">
+<meta property="og:url" content="https://www.yuinova.net/">
+<meta property="og:image" content="https://www.yuinova.net/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/yuinova_logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -24,7 +33,7 @@ header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:bl
 .btn:hover{background:var(--deep)}
 .btn-ghost{background:#fff;color:var(--deep);border:2px solid var(--blue)}
 .hero{background:linear-gradient(180deg,var(--pale),#fff);padding:72px 0 64px;text-align:center}
-.hero img.key{width:100%;max-width:880px;border-radius:20px;box-shadow:0 18px 44px rgba(13,31,92,.16)}
+.hero img.key{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;max-width:880px;border-radius:20px;box-shadow:0 18px 44px rgba(13,31,92,.16)}
 .hero h1{font-size:clamp(30px,5.4vw,50px);line-height:1.35;color:var(--navy);margin:40px 0 14px;font-weight:800}
 .hero p.lead{font-size:clamp(15px,2.4vw,19px);color:var(--muted);font-weight:500}
 .hero .cta{margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
@@ -57,7 +66,9 @@ table.info th{width:180px;color:var(--navy);font-weight:700;background:var(--pal
 .contact .tel{font-size:clamp(26px,5vw,38px);font-weight:800;color:var(--navy)}
 footer{background:var(--navy);color:#cfe0f5;padding:40px 0;text-align:center;font-size:13.5px}
 footer .flogo{color:#fff;font-weight:800;letter-spacing:.14em;font-size:18px;margin-bottom:8px}
-@media(max-width:640px){.nav nav{display:none}table.info th{width:120px}}
+.telbtn{display:none}
+@media(max-width:640px){.nav nav{display:none}table.info th{width:120px}.telbtn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:13px;padding:8px 16px;border-radius:999px}}
+.sample-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px;display:block}
 </style>
 </head>
 <body>
@@ -72,11 +83,12 @@ footer .flogo{color:#fff;font-weight:800;letter-spacing:.14em;font-size:18px;mar
       <a href="#about">事業者情報</a>
       <a href="#contact">お問い合わせ</a>
     </nav>
+    <a class="telbtn" href="tel:09083657012">電話で相談</a>
   </div>
 </header>
 <div class="hero">
   <div class="wrap">
-    <img class="key" src="assets/hero.png" alt="地方の自然と都市、人がつながるYUINOVAのキービジュアル">
+    <img class="key" src="assets/hero.jpg" width="1536" height="1024" fetchpriority="high" alt="地方の自然と都市、人がつながるYUINOVAのキービジュアル">
     <h1>お店とお客さんを、<br>ネットで結ぶ。</h1>
     <p class="lead">店舗・事業者向けに、ホームページ制作からSNS集客、AI活用、業務の自動化まで。作って終わりにせず、隣で一緒に考えます。</p>
     <div class="cta">
@@ -157,11 +169,13 @@ footer .flogo{color:#fff;font-weight:800;letter-spacing:.14em;font-size:18px;mar
     <div class="sec-head"><div class="en">SAMPLES</div><h2>こんなサイトが作れます</h2></div>
     <div class="cards">
       <div class="card">
+        <a href="samples/car/"><img class="sample-thumb" src="samples/car/assets/car.jpg" alt="車のモデルサイト（制作サンプル）" loading="lazy"></a>
         <h3>車のモデルサイト</h3>
         <p>スクロールすると車が回り、特徴が順番に出てくる、高級車の広告のような1ページサイトです。</p>
         <p class="price"><a href="samples/car/" style="color:var(--blue)">サンプルを見る →</a></p>
       </div>
       <div class="card">
+        <a href="samples/food/"><img class="sample-thumb" src="samples/food/assets/food.jpg" alt="飲食店のモデルサイト（制作サンプル）" loading="lazy"></a>
         <h3>飲食店のモデルサイト</h3>
         <p>料理の湯気が揺れるアニメーションと、スクロールでふわっと出てくるメニューの、上質な和食店の1ページサイトです。</p>
         <p class="price"><a href="samples/food/" style="color:var(--blue)">サンプルを見る →</a></p>
@@ -190,6 +204,7 @@ footer .flogo{color:#fff;font-weight:800;letter-spacing:.14em;font-size:18px;mar
       <tr><th>所在地</th><td>福岡県行橋市</td></tr>
       <tr><th>事業内容</th><td>ホームページ制作／SNS集客支援／AI活用サポート／業務自動化支援</td></tr>
       <tr><th>電話番号</th><td><a href="tel:09083657012">090-8365-7012</a></td></tr>
+      <tr><th>メール</th><td><a href="mailto:yuinova.net.info@gmail.com">yuinova.net.info@gmail.com</a></td></tr>
     </table>
   </div>
 </section>
@@ -199,6 +214,8 @@ footer .flogo{color:#fff;font-weight:800;letter-spacing:.14em;font-size:18px;mar
     <p style="color:var(--muted)">話してみるだけでも大丈夫です。今の状況を一緒に整理しましょう。</p>
     <p class="tel"><a href="tel:09083657012">090-8365-7012</a></p>
     <p style="margin-top:22px"><a class="btn" href="tel:09083657012">電話で無料相談</a></p>
+    <p style="margin-top:14px"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfxDTth5bnlo8XXKk02cPlypjAYM1KTddRuNHdUHY16IErTvQ/viewform" target="_blank" rel="noopener">フォームで相談する</a></p>
+    <p style="margin-top:18px">メール：<a href="mailto:yuinova.net.info@gmail.com">yuinova.net.info@gmail.com</a></p>
   </div>
 </section>
 <footer>
