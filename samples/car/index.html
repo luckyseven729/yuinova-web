@@ -15,9 +15,7 @@ body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:#e7e5e3;l
 .samplebar a{color:#bcd6ff}
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(22,35,60,.16) 100%)}
 #stage{position:fixed;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 46%,#f2f0ee 0%,#e7e5e3 52%,#d8d5d2 100%);display:flex;align-items:center;justify-content:center}
-#poster{position:absolute;width:110%;max-width:none;top:50%;left:50%;transform:translate(-50%,-46%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%)}
-#loading{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);color:#5b6a7d;font-size:11px;letter-spacing:.4em;text-indent:.4em}
-#carCanvas{position:relative;width:100%;height:100%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 84%,transparent 100%)}
+#carVideo{width:112%;max-width:none;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 80%,transparent 100%)}
 .brand{position:fixed;top:52px;left:0;right:0;text-align:center;z-index:3;pointer-events:none}
 .brand .name{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,5.4vw,50px);letter-spacing:.34em;text-indent:.34em;color:#16233c;font-weight:500}
 .brand .sub{font-family:"Noto Serif JP",serif;font-size:clamp(12px,2.4vw,16px);letter-spacing:.52em;text-indent:.52em;color:#7a7264;margin-top:14px}
@@ -44,7 +42,7 @@ main{position:relative;z-index:2}
 </head>
 <body>
 <div class="samplebar">制作サンプル（架空の店舗・車種です）｜ <a href="https://www.yuinova.net">YUINOVA</a></div>
-<div id="stage"><img id="poster" src="assets/car.jpg" alt=""><canvas id="carCanvas"></canvas><div id="loading">LOADING</div></div>
+<div id="stage"><video id="carVideo" src="assets/turntable.mp4" poster="assets/car.jpg" muted playsinline preload="auto"></video></div>
 <div class="brand"><div class="name">VESSARD ONDINE</div><div class="sub">静けさを、走らせる。</div></div>
 <div class="hint" id="hint">SCROLL</div>
 <main>
@@ -63,53 +61,21 @@ main{position:relative;z-index:2}
 </main>
 <footer class="foot">このサイトはYUINOVAが制作したサンプルです。掲載している店舗・車種・仕様・価格はすべて架空のものです。<br>© YUINOVA</footer>
 <script>
-const TOTAL=477,COLS=5,PER=50,FW=1080,FH=609,sheets=[];
-for(let i=1;i<=10;i++){const im=new Image();im.src='assets/sprites/s'+String(i).padStart(2,'0')+'.webp';sheets.push(im);}
-const cv=document.getElementById('carCanvas'),ctx=cv.getContext('2d');
-let current=0,target=0;
-function resize(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;draw(current);}
-function draw(p){
-  const pos=p*(TOTAL-1),idx=Math.floor(pos),frac=pos-idx;
-  const cw=cv.width,ch=cv.height;
-  const paint=(idx,alpha)=>{
-    const sheet=sheets[Math.floor(idx/PER)];
-    if(!sheet.complete||!sheet.naturalWidth)return;
-    const ir=FW/FH;
-    let w=cw*1.10,h=w/ir;if(h>ch*0.80){h=ch*0.80;w=h*ir;}
-    const sx=(idx%COLS)*FW,sy=Math.floor((idx%PER)/COLS)*FH;
-    ctx.globalAlpha=alpha;
-    ctx.drawImage(sheet,sx,sy,FW,FH,(cw-w)/2,(ch-h)/2+ch*0.04,w,h);
-    ctx.globalAlpha=1;
-  };
-  ctx.clearRect(0,0,cw,ch);
-  paint(idx,1);
-  if(frac>0.01&&idx+1<TOTAL)paint(idx+1,frac);
-  const im0=sheets[0];
-  if(im0.complete&&im0.naturalWidth){
-    const ir=FW/FH;
-    let w=cw*1.10,h=w/ir;if(h>ch*0.80){h=ch*0.80;w=h*ir;}
-    const y=(ch-h)/2+ch*0.04;
-    ctx.globalCompositeOperation='destination-in';
-    const g=ctx.createLinearGradient(0,y,0,y+h);
-    g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.22,'rgba(0,0,0,1)');
-    g.addColorStop(0.82,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.fillStyle=g;ctx.fillRect(0,y,cw,h);
-    ctx.globalCompositeOperation='source-over';
-  }
-}
-sheets[0].onload=()=>{draw(0);document.getElementById('loading')?.remove();document.getElementById('poster')?.remove();};
-const hint=document.getElementById('hint');
+const vid=document.getElementById('carVideo');
+let target=0,current=0;
 function onScroll(){
   const max=document.documentElement.scrollHeight-innerHeight;
-  target=max>0?Math.min(1,scrollY/max):0;
-  hint.style.opacity=target>0.02?'0':'1';
+  target=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
 }
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-addEventListener('resize',resize);resize();
-(function animate(){
-  requestAnimationFrame(animate);
-  current+=(target-current)*0.07;
-  draw(current);
+addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+(function loop(){
+  current+=(target-current)*0.09;
+  if(vid.duration&&isFinite(vid.duration)){
+    const t=current*(vid.duration-0.05);
+    if(Math.abs(vid.currentTime-t)>0.008)vid.currentTime=t;
+  }
+  requestAnimationFrame(loop);
 })();
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return;e.target.classList.add('show');
