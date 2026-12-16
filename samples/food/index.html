@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>御膳処 灯影（ほかげ）| 湯気の向こうに、季節がある。（制作サンプル）</title>
+<meta name="description" content="YUINOVA制作サンプル。湯気が揺れる、架空の上質な和食店のモデルサイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120d0a;--panel:#1c1510;--ink:#f2e9dc;--muted:#b8a893;--gold:#c9a86a;--line:rgba(201,168,106,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:2;overflow-x:hidden}
+.samplebar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,7,5,.92);color:#e8dcc6;text-align:center;font-size:12px;letter-spacing:.14em;padding:8px 12px}
+.samplebar a{color:var(--gold)}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.hero .photo{position:absolute;inset:0;background:url("assets/food.jpg") center 62%/cover no-repeat;transform:scale(1.08);will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,7,5,.55),transparent 34%,transparent 52%,rgba(18,13,10,.92) 96%)}
+#steam{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen}
+.hero .title{position:relative;z-index:3;text-align:center;padding:0 20px 9svh}
+.hero .title .shop{font-family:"Noto Serif JP",serif;font-size:clamp(34px,7vw,64px);letter-spacing:.22em;text-indent:.22em;font-weight:600;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.hero .title .shop small{display:block;font-size:13px;letter-spacing:.5em;text-indent:.5em;color:var(--gold);margin-bottom:14px}
+.hero .title .lead{font-family:"Noto Serif JP",serif;font-size:clamp(15px,3vw,21px);letter-spacing:.3em;text-indent:.3em;color:#e8dcc6;margin-top:16px}
+.scrollhint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;color:var(--muted);font-size:11px;letter-spacing:.34em;text-indent:.34em;text-align:center}
+section{padding:110px 22px}
+.inner{max-width:820px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:58px}
+.sec-head .en{color:var(--gold);letter-spacing:.4em;text-indent:.4em;font-size:12px}
+.sec-head h2{font-family:"Noto Serif JP",serif;font-size:clamp(26px,5vw,38px);font-weight:600;margin-top:12px;letter-spacing:.12em}
+.menu-item{display:flex;justify-content:space-between;gap:24px;padding:34px 6px;border-bottom:1px solid var(--line);opacity:0;transform:translateY(38px);transition:opacity .9s ease,transform .9s ease}
+.menu-item.show{opacity:1;transform:none}
+.menu-item h3{font-family:"Noto Serif JP",serif;font-size:clamp(19px,3.6vw,25px);font-weight:600;letter-spacing:.06em}
+.menu-item p{color:var(--muted);font-size:14.5px;margin-top:6px}
+.menu-item .price{font-family:"Noto Serif JP",serif;color:var(--gold);font-size:clamp(18px,3.4vw,24px);white-space:nowrap;padding-top:4px}
+.kodawari{background:var(--panel)}
+.kodawari .inner{max-width:680px;text-align:center}
+.kodawari p{color:var(--muted);font-size:16px}
+.kodawari .big{font-family:"Noto Serif JP",serif;color:var(--ink);font-size:clamp(24px,4.6vw,36px);margin-bottom:30px;letter-spacing:.1em}
+.info{text-align:center}
+.info table{margin:0 auto;border-collapse:collapse;font-size:15px;color:var(--muted)}
+.info th,.info td{padding:13px 18px;border-bottom:1px solid var(--line);text-align:left}
+.info th{color:var(--gold);font-weight:500;letter-spacing:.14em}
+.btn{display:inline-block;margin-top:44px;border:1px solid var(--gold);color:var(--gold);padding:15px 46px;border-radius:999px;letter-spacing:.2em;font-size:14px;text-decoration:none}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);padding:46px 22px;font-size:13px;line-height:2.1}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .9s ease,transform .9s ease}
+.reveal.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="samplebar">制作サンプル（架空の店舗です）｜ <a href="https://www.yuinova.net">YUINOVA</a></div>
+
+<header class="hero">
+  <div class="photo" id="photo"></div>
+  <canvas id="steam"></canvas>
+  <div class="title">
+    <div class="shop"><small>GOZEN-DOKORO HOKAGE</small>御膳処 灯影</div>
+    <p class="lead">湯気の向こうに、季節がある。</p>
+  </div>
+  <div class="scrollhint">SCROLL</div>
+</header>
+
+<section>
+  <div class="inner">
+    <div class="sec-head reveal"><div class="en">MENU</div><h2>看板メニュー</h2></div>
+    <div class="menu-item"><div><h3>鯛の土鍋ご飯御膳</h3><p>一合ずつ炊き上げる、鯛の香りをまとったご飯。</p></div><div class="price">¥3,200</div></div>
+    <div class="menu-item"><div><h3>銀だらの西京焼き御膳</h3><p>三日漬け込んだ白味噌が、身の甘さを引き立てます。</p></div><div class="price">¥2,800</div></div>
+    <div class="menu-item"><div><h3>黒毛和牛の朴葉焼き御膳</h3><p>朴葉の香りと、ふつふつと焼ける味噌の音まで。</p></div><div class="price">¥3,800</div></div>
+  </div>
+</section>
+
+<section class="kodawari">
+  <div class="inner reveal">
+    <p class="big">一膳に、手間を惜しまない。</p>
+    <p>出汁は毎朝、昆布と鰹から引いています。<br>器は料理ごとに選び、季節で入れ替えます。<br>急がず、ゆっくり召し上がってください。</p>
+  </div>
+</section>
+
+<section class="info">
+  <div class="inner reveal">
+    <div class="sec-head"><div class="en">INFORMATION</div><h2>営業時間・アクセス</h2></div>
+    <table>
+      <tr><th>昼</th><td>11:30〜14:00（L.O. 13:30）</td></tr>
+      <tr><th>夜</th><td>17:30〜21:30（L.O. 20:30）</td></tr>
+      <tr><th>定休日</th><td>月曜日</td></tr>
+      <tr><th>住所</th><td>〒000-0000 ○○県○○市○○町4-5-6<br>○○駅より徒歩5分</td></tr>
+      <tr><th>ご予約</th><td>000-0000-0000</td></tr>
+    </table>
+    <a class="btn" href="#" onclick="return false">ご予約はこちら</a>
+  </div>
+</section>
+
+<footer>
+  このサイトはYUINOVAが制作したサンプルです。<br>
+  掲載している店舗・料理・価格はすべて架空のものです。<br>
+  © YUINOVA
+</footer>
+<script>
+// 湯気アニメーション
+const cv=document.getElementById('steam'),ctx=cv.getContext('2d');
+let W,H,parts=[];
+function resize(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio}
+resize();addEventListener('resize',resize);
+function spawn(){
+  const cx=W*(0.36+Math.random()*0.28);
+  parts.push({x:cx,y:H*0.66,r:(14+Math.random()*26)*devicePixelRatio,vy:-(0.35+Math.random()*0.55)*devicePixelRatio,phase:Math.random()*Math.PI*2,life:0,max:260+Math.random()*160});
+}
+function tick(t){
+  ctx.clearRect(0,0,W,H);
+  if(parts.length<46&&Math.random()<0.55)spawn();
+  parts=parts.filter(p=>p.life<p.max);
+  for(const p of parts){
+    p.life++;p.y+=p.vy;p.x+=Math.sin(t/900+p.phase)*0.55*devicePixelRatio;p.r+=0.14*devicePixelRatio;
+    const a=Math.sin(Math.PI*p.life/p.max)*0.16;
+    const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+    g.addColorStop(0,`rgba(255,250,240,${a})`);g.addColorStop(1,'rgba(255,250,240,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+// スクロールで写真がゆっくり寄る
+const photo=document.getElementById('photo');
+addEventListener('scroll',()=>{
+  const p=Math.min(1,scrollY/innerHeight);
+  photo.style.transform=`scale(${1.08+p*0.10}) translateY(${p*36}px)`;
+},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.3});
+document.querySelectorAll('.reveal,.menu-item').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
